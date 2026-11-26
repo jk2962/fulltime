@@ -1,0 +1,11 @@
+# Local: gcloud auth application-default login. CI/Airflow: GOOGLE_APPLICATION_CREDENTIALS.
+fulltime:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: fulltime
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4

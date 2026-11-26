@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: fct_matches
+    columns:
+      - name: outcome
+        data_tests:
+          - accepted_values: {arguments: {values: [H, D, A]}}

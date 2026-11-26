@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: raw
+    project: "{{ env_var('GCP_PROJECT') }}"
+    loaded_at_field: _loaded_at
+    tables:
+      - name: results
+        freshness:
+          warn_after: {count: 8, period: day}  # international breaks run ~2 weeks
+          error_after: {count: 21, period: day}
+      - name: fixtures
+        freshness:
+          warn_after: {count: 2, period: hour}
+          error_after: {count: 6, period: hour}
+      - name: teams
+      - name: forecasts

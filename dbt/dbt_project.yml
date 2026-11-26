@@ -1,0 +1,12 @@
+name: fulltime
+version: "1.0"
+profile: fulltime
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+models:
+  fulltime:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,34 @@
+version: 2
+# Port of pipeline/validate.py: these fail, they never fix or drop rows.
+models:
+  - name: stg_results
+    columns:
+      - name: kickoff_utc
+        data_tests: [not_null]
+      - name: home
+        data_tests:
+          - not_null  # null means a name missing from data/teams.csv
+          - relationships: {arguments: {to: "source('raw', 'teams')", field: canonical}}
+      - name: away
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "source('raw', 'teams')", field: canonical}}
+      - name: home_goals
+        data_tests: [not_null]
+      - name: away_goals
+        data_tests: [not_null]
+  - name: stg_odds
+    columns:
+      - name: odds_source
+        data_tests:
+          - accepted_values: {arguments: {values: [pinnacle_close, avg_close, avg_open, none]}}
+  - name: stg_fixtures
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+  - name: stg_forecasts
+    columns:
+      - name: forecast_made_at
+        data_tests: [not_null]
+      - name: lock_commit
+        data_tests: [not_null]

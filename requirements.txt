@@ -4,3 +4,4 @@ scipy
 statsmodels
 requests
 pytest
+google-cloud-bigquery[pandas]
