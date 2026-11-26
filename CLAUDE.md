@@ -19,6 +19,10 @@ Python (3.12, venv at `.venv`; `pytest.ini` sets `pythonpath = .`):
 .venv/bin/python -m pipeline.retro                 # retrospective rounds 1-5 (clean tree required)
 .venv/bin/python -m pipeline.tune                  # PRIOR_STRENGTH grid; prints only, changes nothing
 .venv/bin/python -m pipeline.export                # write web/data/*.json from forecasts/
+.venv/bin/python -m pipeline.load_bq results|fixtures|teams|forecasts   # BigQuery `raw` dataset (needs GCP_PROJECT)
+cd dbt && ../.venv/bin/dbt build --profiles-dir .  # staging → fct_matches → marts, plus data tests
+docker build -t fulltime . && docker run --rm -v "$PWD:/app" fulltime pipeline.run --check
+cd orchestration && astro dev start                # local Airflow: fulltime_hourly, fulltime_backfill
 ```
 
 `FOOTBALL_DATA_API_KEY` (football-data.org) can live in the gitignored `.env`; without it, fixtures fall back to `data/manual_fixtures.csv`. Results/odds are downloaded from football-data.co.uk into gitignored `data/raw/`.
@@ -32,13 +36,15 @@ Web (run inside `web/`): `npm run dev`, `npm run build`, `npm run lint`, `npm ru
 - `model.py`: independent Poisson GLM (attack/defense per team + one home advantage) with MAP/L2 shrinkage toward a prior mean (learned promoted-team prior, else 0). `PRIOR_STRENGTH = 3`, `TRAINING_WINDOW_DAYS = 730`. `tests/test_model.py` is the spec.
 - `run.py`: CLI, walk-forward backtests, locking logic (`lock_units`, `lock_due`, partial/postponed-match handling) and `score_forecasts`. `baselines.py` (naive + bookmaker closing odds) and `scoring.py` (RPS, outcome order H < D < A matters).
 - `simulate.py`: Monte Carlo season (10,000 runs, seed 2026) with team parameters drawn from a Laplace covariance.
+- Warehouse (mirror, not the source of truth): `load_bq.py` loads raw strings into BigQuery `raw.*`; `dbt/` parses and tests them (port of `validate.py`) and builds `fct_matches` and `mart_forecast_accuracy`. `raw.forecasts` is append-only: a lock file already there is never reloaded. The model still trains from the CSVs through `get_training_data`. `tests/test_bq_parity.py` (marker `bq`) checks the marts against `scores.csv`.
+- `orchestration/` (Astro CLI, local only): Airflow DAGs that load and run dbt, and raise the missed-kickoff alarm (dbt test tagged `alarm`). They never lock; GitHub Actions is the only locker.
 - `export.py`: reads `forecasts/` (never forecasts itself) and writes `web/data/` in the shape of `web/src/lib/types.ts`.
 
 ## Locked forecasts are an audit record
 
 - `forecasts/<season>/round-NN.csv`, `table-round-NN.csv` and partial locks are written once, stamped with the git short SHA (`model_version`). `--forecast`, `simulate` and `retro` refuse to run with uncommitted changes, so commit code first. Never edit, regenerate or delete a locked file.
 - `retro-*` files are after-the-fact forecasts for rounds 1-5, kept separate by name and labelled on the site; they are not evidence.
-- `.github/workflows/lock.yml` runs `--lock-due` hourly and commits locks as `Forecast: <path> (locked before kickoff)`; it then runs `--assert-locked`. Lock timing rules are in README.md.
+- `.github/workflows/lock.yml` runs `--lock-due` hourly and commits locks as `Forecast: <path> (locked before kickoff)`; it then mirrors new locks to BigQuery (`continue-on-error`, so it never blocks a lock) and runs `--assert-locked`. Steps run in the root `Dockerfile` image with the repo mounted at `/app`. Lock timing rules are in README.md.
 
 ## Model change policy (MODEL_NOTES.md)
 

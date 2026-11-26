@@ -82,6 +82,8 @@ flowchart LR
 4. **Lock.** A GitHub Action checks every hour and locks each round between 30h and 1h before its first kickoff. The commit timestamp is the proof.
 5. **Simulate.** Team ratings are drawn from their estimated uncertainty, and the rest of the season is played out 10,000 times.
 6. **Score.** Once results are in, each forecast gets an RPS next to the market and the naive baseline.
+7. **Warehouse.** Raw results, odds, fixtures and every locked forecast are also loaded into BigQuery. dbt models (`stg_results`, `stg_odds` → `fct_matches` → `mart_forecast_accuracy`) rebuild the merge and scoring in SQL, with the validation checks as dbt tests. A pytest checks that the SQL scores match `scores.csv` exactly. Locks are mirrored into an append-only table with `forecast_made_at` and the commit that added them. Git is still the proof; the table is checked against it.
+8. **Orchestration.** Locally, Airflow (Astro CLI) runs the loads and `dbt build` hourly, with retries and a per-season backfill. It alerts to Slack if a fixture is under 2h from kickoff with no lock. The production lock stays in the GitHub Action, which runs in the same Docker image.
 
 ### 🧪 Honest by design
 
@@ -96,6 +98,8 @@ pipeline/    Python: ingest, validate, model, lock, simulate, score, export
 tests/       pytest suite (tests/test_model.py is the model spec)
 data/        teams.csv, manual_fixtures.csv; downloads go to data/raw/ (gitignored)
 forecasts/   locked forecasts, season tables and scores.csv (the audit record)
+dbt/         BigQuery models and data tests (a mirror; the model still trains from the CSVs)
+orchestration/ Airflow DAGs (Astro CLI, local only; they never lock)
 web/         Next.js site; reads only the JSON in web/data/ (see web/README.md)
 ```
 

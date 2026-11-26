@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # Workload Identity Federation for the BigQuery mirror
 
 # One lock at a time. A queued run starts after the running one has pushed.
 concurrency:
@@ -19,16 +20,14 @@ jobs:
     timeout-minutes: 15
     env:
       FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+      # CI must reach the container: it stops the manual-fixtures fallback.
+      RUN: docker run --rm -v ${{ github.workspace }}:/app -e CI -e FOOTBALL_DATA_API_KEY -e GCP_PROJECT -e BQ_LOCATION -e GOOGLE_APPLICATION_CREDENTIALS fulltime
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
+      - run: docker build -t fulltime .
 
       - name: Lock the next round if it is due
-        run: python -m pipeline.run --lock-due
+        run: $RUN pipeline.run --lock-due
 
       - name: Commit and push the lock
         run: |
@@ -40,6 +39,27 @@ jobs:
           git pull --rebase
           git push
 
+      # Git is the audit record; BigQuery is a mirror. A BigQuery failure must
+      # never fail the lock, and the next run appends whatever is missing.
+      - name: Authenticate to Google Cloud
+        if: vars.GCP_PROJECT != ''
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Mirror locked forecasts to BigQuery
+        if: vars.GCP_PROJECT != ''
+        continue-on-error: true
+        env:
+          GCP_PROJECT: ${{ vars.GCP_PROJECT }}
+          BQ_LOCATION: ${{ vars.BQ_LOCATION }}
+        # The credentials file is written inside the workspace, so it is under /app in the container.
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="/app/${GOOGLE_APPLICATION_CREDENTIALS#${{ github.workspace }}/}"
+          $RUN pipeline.load_bq forecasts
+
       - name: Fail if a round is under 2h from kickoff and still unlocked
         if: always()
-        run: python -m pipeline.run --assert-locked
+        run: $RUN pipeline.run --assert-locked
