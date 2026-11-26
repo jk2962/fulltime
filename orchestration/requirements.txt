@@ -1,0 +1,7 @@
+# What pipeline.load_bq needs (it never fits the model), plus dbt.
+pandas
+numpy
+requests
+google-cloud-bigquery[pandas]
+dbt-core~=1.12.0
+dbt-bigquery

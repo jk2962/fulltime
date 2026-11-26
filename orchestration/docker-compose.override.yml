@@ -1,0 +1,10 @@
+# Mount the repo (not copied, so DAGs always see the current checkout) and
+# the gcloud config folder (holds the Application Default Credentials), read-only.
+services:
+  scheduler: &mounts
+    volumes:
+      - ..:/usr/local/airflow/include/fulltime
+      - ${HOME}/.config/gcloud:/usr/local/airflow/gcloud:ro
+  dag-processor: *mounts
+  api-server: *mounts
+  triggerer: *mounts
