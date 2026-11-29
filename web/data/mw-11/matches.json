@@ -21,9 +21,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 1,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.6942575939956099,
+      "pDraw": 0.17814911845925088,
+      "pAway": 0.12759328754513913
+    },
+    "scores": {
+      "rpsModel": 0.20999784097230728,
+      "rpsNaive": 0.14796854035731938,
+      "rpsBookmaker": 0.2491368269235749
+    }
   },
   {
     "id": "560642",
@@ -47,9 +58,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 1,
+      "away": 4
+    },
+    "market": {
+      "pHome": 0.483729016135166,
+      "pDraw": 0.26201988373988155,
+      "pAway": 0.25425110012495244
+    },
+    "scores": {
+      "rpsModel": 0.38530668033006454,
+      "rpsNaive": 0.31561559918084886,
+      "rpsBookmaker": 0.3950675913579697
+    }
   },
   {
     "id": "560644",
@@ -73,9 +95,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 0,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.5542168674698794,
+      "pDraw": 0.24096385542168672,
+      "pAway": 0.20481927710843373
+    },
+    "scores": {
+      "rpsModel": 0.15231633007149697,
+      "rpsNaive": 0.14796854035731938,
+      "rpsBookmaker": 0.17455363623167364
+    }
   },
   {
     "id": "560647",
@@ -99,9 +132,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 2,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.4607364542187245,
+      "pDraw": 0.27890277940836733,
+      "pAway": 0.26036076637290806
+    },
+    "scores": {
+      "rpsModel": 0.1829981013659231,
+      "rpsNaive": 0.21729627144975636,
+      "rpsBookmaker": 0.179296450237441
+    }
   },
   {
     "id": "560648",
@@ -125,9 +169,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 2,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.6411180439721862,
+      "pDraw": 0.2018080352546282,
+      "pAway": 0.1570739207731856
+    },
+    "scores": {
+      "rpsModel": 0.09887285947755478,
+      "rpsNaive": 0.21729627144975636,
+      "rpsBookmaker": 0.07673423747470533
+    }
   },
   {
     "id": "560650",
@@ -151,9 +206,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 3,
+      "away": 2
+    },
+    "market": {
+      "pHome": 0.38199163828310384,
+      "pDraw": 0.27112624901128346,
+      "pAway": 0.34688211270561264
+    },
+    "scores": {
+      "rpsModel": 0.34893375195304177,
+      "rpsNaive": 0.21729627144975636,
+      "rpsBookmaker": 0.25113076763355563
+    }
   },
   {
     "id": "560651",
@@ -177,9 +243,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 2,
+      "away": 2
+    },
+    "market": {
+      "pHome": 0.15764483789311098,
+      "pDraw": 0.21595183273028903,
+      "pAway": 0.6264033293766
+    },
+    "scores": {
+      "rpsModel": 0.1730676405353137,
+      "rpsNaive": 0.14796854035731938,
+      "rpsBookmaker": 0.20861651298421718
+    }
   },
   {
     "id": "560646",
@@ -203,9 +280,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 2,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.14980944336629676,
+      "pDraw": 0.21147597038955984,
+      "pAway": 0.6387145862441435
+    },
+    "scores": {
+      "rpsModel": 0.343169155264353,
+      "rpsNaive": 0.21729627144975636,
+      "rpsBookmaker": 0.5653901526350767
+    }
   },
   {
     "id": "560645",
@@ -229,9 +317,20 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 4,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.5358806357444048,
+      "pDraw": 0.22891988323061951,
+      "pAway": 0.23519948102497568
+    },
+    "scores": {
+      "rpsModel": 0.12946214455635527,
+      "rpsNaive": 0.21729627144975636,
+      "rpsBookmaker": 0.13536279007571786
+    }
   },
   {
     "id": "560649",
@@ -255,8 +354,19 @@
       "lockedAt": "2026-11-20T11:49:50Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 4,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.44881678261570285,
+      "pDraw": 0.2747857852749201,
+      "pAway": 0.2763974321093771
+    },
+    "scores": {
+      "rpsModel": 0.1969242475051054,
+      "rpsNaive": 0.21729627144975636,
+      "rpsBookmaker": 0.1900992398013816
+    }
   }
 ]
