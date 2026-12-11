@@ -1,0 +1,372 @@
+[
+  {
+    "id": "560668",
+    "kickoff": "2026-12-01T20:00:00Z",
+    "home": "COV",
+    "away": "IPS",
+    "prediction": {
+      "homeWin": 0.49880670804674254,
+      "draw": 0.22347387221773737,
+      "awayWin": 0.27771941973551995,
+      "expectedGoals": {
+        "home": 1.897510529552177,
+        "away": 1.3697588383245798
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.09905435335319346
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 2,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.40798077460459403,
+      "pDraw": 0.269267311239032,
+      "pAway": 0.322751914156374
+    },
+    "scores": {
+      "rpsModel": 0.16416139599858856,
+      "rpsNaive": 0.21735225694444443,
+      "rpsBookmaker": 0.22732778066468995
+    }
+  },
+  {
+    "id": "560663",
+    "kickoff": "2026-12-02T19:30:00Z",
+    "home": "LIV",
+    "away": "SUN",
+    "prediction": {
+      "homeWin": 0.6103114526717646,
+      "draw": 0.22015679461218793,
+      "awayWin": 0.16953175271604756,
+      "expectedGoals": {
+        "home": 1.878037289773204,
+        "away": 0.8730560084350057
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 0,
+        "probability": 0.1199282758706657
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 2,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.7223105458399576,
+      "pDraw": 0.17172900454634202,
+      "pAway": 0.1059604496137004
+    },
+    "scores": {
+      "rpsModel": 0.09029908954888274,
+      "rpsNaive": 0.21735225694444443,
+      "rpsBookmaker": 0.04416952491701993
+    }
+  },
+  {
+    "id": "560664",
+    "kickoff": "2026-12-02T19:30:00Z",
+    "home": "HUL",
+    "away": "NFO",
+    "prediction": {
+      "homeWin": 0.4078561046834779,
+      "draw": 0.28250928555594207,
+      "awayWin": 0.30963460976058016,
+      "expectedGoals": {
+        "home": 1.245162045330323,
+        "away": 1.0462947810004655
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.1317385636001304
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 1,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.21855941981209825,
+      "pDraw": 0.2638630530504603,
+      "pAway": 0.5175775271374414
+    },
+    "scores": {
+      "rpsModel": 0.13111009684458336,
+      "rpsNaive": 0.1477689236111111,
+      "rpsBookmaker": 0.15782735829315497
+    }
+  },
+  {
+    "id": "560665",
+    "kickoff": "2026-12-02T19:30:00Z",
+    "home": "CHE",
+    "away": "CRY",
+    "prediction": {
+      "homeWin": 0.5315474659431704,
+      "draw": 0.22992074009967456,
+      "awayWin": 0.23853179395715512,
+      "expectedGoals": {
+        "home": 1.8183369219698584,
+        "away": 1.1439702134112857
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.10754171048823975
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 2,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.5778706689030061,
+      "pDraw": 0.21956391382561768,
+      "pAway": 0.2025654172713763
+    },
+    "scores": {
+      "rpsModel": 0.1381725966963419,
+      "rpsNaive": 0.21735225694444443,
+      "rpsBookmaker": 0.10961296022336113
+    }
+  },
+  {
+    "id": "560669",
+    "kickoff": "2026-12-02T19:30:00Z",
+    "home": "MCI",
+    "away": "LEE",
+    "prediction": {
+      "homeWin": 0.6038466707990645,
+      "draw": 0.21865382958705978,
+      "awayWin": 0.17749949961387548,
+      "expectedGoals": {
+        "home": 1.906828299411428,
+        "away": 0.924773622988437
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 0,
+        "probability": 0.11234786490382946
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 2,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.6156467995182804,
+      "pDraw": 0.21554681996864278,
+      "pAway": 0.16880638051307686
+    },
+    "scores": {
+      "rpsModel": 0.09422176630008051,
+      "rpsNaive": 0.21735225694444443,
+      "rpsBookmaker": 0.08811148841123331
+    }
+  },
+  {
+    "id": "560666",
+    "kickoff": "2026-12-02T20:15:00Z",
+    "home": "AVL",
+    "away": "EVE",
+    "prediction": {
+      "homeWin": 0.43477949867191157,
+      "draw": 0.27588604489280444,
+      "awayWin": 0.2893344564352841,
+      "expectedGoals": {
+        "home": 1.3261143431163853,
+        "away": 1.0275897186831482
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.12947923200830816
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 2,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.5014258388626921,
+      "pDraw": 0.2568611926599077,
+      "pAway": 0.24171296847740031
+    },
+    "scores": {
+      "rpsModel": 0.20159432140113842,
+      "rpsNaive": 0.21735225694444443,
+      "rpsBookmaker": 0.15350067664196348
+    }
+  },
+  {
+    "id": "560667",
+    "kickoff": "2026-12-02T20:15:00Z",
+    "home": "BRE",
+    "away": "ARS",
+    "prediction": {
+      "homeWin": 0.24973429846578543,
+      "draw": 0.2597335917455328,
+      "awayWin": 0.4905321097886818,
+      "expectedGoals": {
+        "home": 0.9920679331352252,
+        "away": 1.5025659715996644
+      },
+      "likelyScore": {
+        "home": 0,
+        "away": 1,
+        "probability": 0.12400181948791605
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 1,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.26591735316679455,
+      "pDraw": 0.2644276200958321,
+      "pAway": 0.4696550267373735
+    },
+    "scores": {
+      "rpsModel": 0.15149448528196668,
+      "rpsNaive": 0.1477689236111111,
+      "rpsBookmaker": 0.14564394142745832
+    }
+  },
+  {
+    "id": "560670",
+    "kickoff": "2026-12-02T20:15:00Z",
+    "home": "NEW",
+    "away": "MUN",
+    "prediction": {
+      "homeWin": 0.4932620160850749,
+      "draw": 0.2224983735410684,
+      "awayWin": 0.2842396103738567,
+      "expectedGoals": {
+        "home": 1.9084059204620567,
+        "away": 1.4066940403494064
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.09753112906948737
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 2,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.40295984422703984,
+      "pDraw": 0.2541579610488607,
+      "pAway": 0.3428821947240993
+    },
+    "scores": {
+      "rpsModel": 0.16878777022382235,
+      "rpsNaive": 0.21735225694444443,
+      "rpsBookmaker": 0.23701257353210786
+    }
+  },
+  {
+    "id": "560671",
+    "kickoff": "2026-12-02T20:15:00Z",
+    "home": "BOU",
+    "away": "BHA",
+    "prediction": {
+      "homeWin": 0.4234370968963285,
+      "draw": 0.24473463464855513,
+      "awayWin": 0.33182826845511637,
+      "expectedGoals": {
+        "home": 1.5695872914671118,
+        "away": 1.3630565547443272
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.11393804794558976
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 0,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.3965071047386356,
+      "pDraw": 0.27353243747187034,
+      "pAway": 0.32996045778949395
+    },
+    "scores": {
+      "rpsModel": 0.14470448738695574,
+      "rpsNaive": 0.1477689236111111,
+      "rpsBookmaker": 0.1330458939064339
+    }
+  },
+  {
+    "id": "560662",
+    "kickoff": "2026-12-03T20:00:00Z",
+    "home": "TOT",
+    "away": "FUL",
+    "prediction": {
+      "homeWin": 0.3745923177849367,
+      "draw": 0.26245190091873905,
+      "awayWin": 0.3629557812963242,
+      "expectedGoals": {
+        "home": 1.324700626253652,
+        "away": 1.2997636894117337
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.12479348200443383
+      },
+      "analysis": null,
+      "lockedAt": "2026-11-30T22:37:03Z",
+      "lockReason": null
+    },
+    "result": {
+      "home": 1,
+      "away": 1
+    },
+    "market": {
+      "pHome": 0.5016952449767946,
+      "pDraw": 0.27103076452769365,
+      "pAway": 0.22727399049551178
+    },
+    "scores": {
+      "rpsModel": 0.1360281518599581,
+      "rpsNaive": 0.1477689236111111,
+      "rpsBookmaker": 0.15167579279403995
+    }
+  }
+]
