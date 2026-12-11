@@ -44,8 +44,10 @@ export async function SnapshotView({
       {retrospective ? (
         <p className="mt-3 max-w-prose border-l-4 border-ink pl-3">
           <span className="font-semibold">Retrospective — not locked.</span> Simulated afterwards by the current model,
-          fitted only on matches before MW{matchweek}&apos;s first kickoff. Newly promoted clubs with little or no
-          Premier League data get very wide strength ranges, which inflates their title and top-four chances.
+          fitted only on matches before MW{matchweek}&apos;s first kickoff.
+          {/* Only the early weeks lack data on promoted clubs. */}
+          {matchweek <= 5 &&
+            " Newly promoted clubs with little or no Premier League data get very wide strength ranges, which inflates their title and top-four chances."}
         </p>
       ) : (
         <p className="mt-1 text-muted">
@@ -58,7 +60,9 @@ export async function SnapshotView({
           {hasPrevious
             ? `The MW${matchweek - 1} forecast could not be loaded, so changes since then are not shown.`
             : retrospective
-              ? "First week — no previous week to compare."
+              ? matchweek === 1
+                ? "First week — no previous week to compare."
+                : `Not compared with MW${matchweek - 1}, whose table was locked before kickoff.`
               : "First locked forecast — no previous week to compare."}
         </p>
       )}

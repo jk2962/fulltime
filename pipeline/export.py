@@ -268,9 +268,12 @@ def export(out_dir=OUT_DIR):
             matches_by_round[int(matchday)] = build_matches(round_df, codes, analysis)
 
     snapshots = {}
+    retro_tables = set()  # retro-table-round-*.csv: tables simulated after the fact
     for path in sorted(season_dir.glob("table-round-*.csv")) + sorted(season_dir.glob("retro-table-round-*.csv")):
         snapshot = build_snapshot(pd.read_csv(path), history, codes)
         snapshots[snapshot["matchweek"]] = snapshot
+        if path.name.startswith("retro-"):
+            retro_tables.add(snapshot["matchweek"])
 
     check(matches_by_round, snapshots)
 
@@ -287,7 +290,8 @@ def export(out_dir=OUT_DIR):
                 # A round locked only in parts has no whole-round file: use its earliest lock.
                 # A retrospective round was never locked.
                 "matchesLockedAt": None if matchday in retro_rounds else round_locks.get(matchday, locks[0] if locks else None),
-                "tableLockedAt": snapshots[matchday]["lockedAt"] if matchday in snapshots and matchday not in retro_rounds else None,
+                "tableRetrospective": matchday in retro_tables,
+                "tableLockedAt": snapshots[matchday]["lockedAt"] if matchday in snapshots and matchday not in retro_tables else None,
             }
         )
 
@@ -308,7 +312,7 @@ def export(out_dir=OUT_DIR):
         played = sum(match["result"] is not None for match in matches)
         print(
             f"Round {week['matchweek']:>2}  {week['status']:<12}{played}/{len(matches)} played  "
-            f"table {'yes' if week['tableLockedAt'] else 'no'}"
+            f"table {'yes' if week['tableLockedAt'] else 'retro' if week['tableRetrospective'] else 'no'}"
         )
 
 

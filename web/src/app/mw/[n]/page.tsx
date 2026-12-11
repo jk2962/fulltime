@@ -14,7 +14,7 @@ export default function SnapshotPage({ params }: PageProps<"/mw/[n]">) {
         const week = matchweeks.find((m) => m.matchweek === matchweek);
         const previous = matchweeks.find((m) => m.matchweek === matchweek - 1);
         // A week has a table if one was locked or made retrospectively.
-        const hasTable = (m?: MatchweekSummary) => Boolean(m && (m.tableLockedAt || m.retrospective));
+        const hasTable = (m?: MatchweekSummary) => Boolean(m && (m.tableLockedAt || m.tableRetrospective));
         if (!hasTable(week)) {
           return (
             <>
@@ -26,9 +26,9 @@ export default function SnapshotPage({ params }: PageProps<"/mw/[n]">) {
         return (
           <SnapshotView
             matchweek={matchweek}
-            retrospective={week?.retrospective ?? false}
+            retrospective={week?.tableRetrospective ?? false}
             // Movement is only compared between tables of the same kind: locked with locked.
-            hasPrevious={hasTable(previous) && previous?.retrospective === week?.retrospective}
+            hasPrevious={hasTable(previous) && previous?.tableRetrospective === week?.tableRetrospective}
           />
         );
       }}

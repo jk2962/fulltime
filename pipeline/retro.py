@@ -1,7 +1,8 @@
 """Retrospective forecasts for rounds played before forecasts were locked.
 
 `python -m pipeline.retro` writes forecasts/<season>/retro-round-NN.csv and
-retro-table-round-NN.csv for rounds 1-5 of 2026-27. Each round is fitted, as
+retro-table-round-NN.csv for rounds 1-5 of 2026-27. `--tables 12 13 14` writes
+only retro-table-round-NN.csv, for rounds whose table lock was missed. Each round is fitted, as
 in run.forecast, on matches that kicked off before the round's first kickoff,
 so round N sees only earlier rounds and earlier seasons. The season table
 simulates every other fixture of the season as unplayed, the same way as
@@ -130,7 +131,12 @@ def retro_table(history, current, pairs, matchday, generated_at, model_version):
     return out.sort_values("exp_points", ascending=False, kind="stable")
 
 
-def main():
+def main(table_rounds=()):
+    """Rounds 1-5 in full; with table_rounds, only those rounds' season tables.
+
+    table_rounds is for rounds whose match forecasts were locked but whose
+    table was missed: the lock is never backdated, so the table is made here.
+    """
     if git("status", "--porcelain"):
         raise SystemExit("REFUSING: the working tree has uncommitted changes.")
     model_version = git("rev-parse", "--short", "HEAD")
@@ -142,6 +148,15 @@ def main():
     current = history[history["season"] == season].copy()
     current[["match_id", "matchday"]] = [ids[(h, a)] for h, a in zip(current["home"], current["away"])]
     generated_at = pd.Timestamp.now(tz="UTC").strftime(UTC_FORMAT)
+
+    for matchday in table_rounds:
+        if (FORECASTS_DIR / season / f"table-round-{matchday:02d}.csv").exists():
+            raise SystemExit(f"STOP: round {matchday} already has a locked table.")
+        path = FORECASTS_DIR / season / f"retro-table-round-{matchday:02d}.csv"
+        retro_table(history, current, list(ids), matchday, generated_at, model_version).to_csv(path, index=False, mode="x")
+        print(f"Written {path}")
+    if table_rounds:
+        return
 
     for matchday in ROUNDS:
         played = current[current["matchday"] == matchday]
@@ -156,4 +171,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    # python -m pipeline.retro --tables 12 13 14
+    args = sys.argv[1:]
+    main([int(n) for n in args[1:]] if args[:1] == ["--tables"] else ())

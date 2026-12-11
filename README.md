@@ -89,6 +89,7 @@ flowchart LR
 
 - **The model can't be tweaked mid-season.** Changes happen only at checkpoints after rounds 10, 20 and 30. Each checkpoint can test at most two candidates named in advance, and a candidate is adopted only if it clears thresholds written before any backtest is run. The round 10 checkpoint tested two candidates and rejected both. Every decision, including "no change", is in [MODEL_NOTES.md](MODEL_NOTES.md).
 - **Rounds 1-5 are labelled retrospective.** They were forecast after the fact (`retro-*` files) and don't count toward the scoreboard.
+- **The season tables for rounds 12-14 are labelled retrospective too.** Their locks were missed; they were simulated afterwards on data from before each round (`retro-table-round-*` files). The match forecasts for those rounds were locked as normal.
 - **The model is never tuned to match the market.** The market is the benchmark, not the target.
 
 ## 🗂️ Repo layout
@@ -131,7 +132,7 @@ cd web && npm install && npm run dev         # http://localhost:3000
 .venv/bin/python -m pipeline.run --forecast   # lock the next round; needs a clean working tree
 .venv/bin/python -m pipeline.run --score      # score locked forecasts, rewrite forecasts/scores.csv
 .venv/bin/python -m pipeline.simulate         # lock the season-table snapshot; needs a clean working tree
-.venv/bin/python -m pipeline.retro            # rounds 1-5 after the fact (labelled on the site)
+.venv/bin/python -m pipeline.retro            # rounds 1-5 after the fact (labelled on the site); --tables N.. for missed table locks
 .venv/bin/python -m pipeline.tune             # PRIOR_STRENGTH grid; prints only, changes nothing
 .venv/bin/python -m pipeline.export           # write web/data/*.json for the site
 ```

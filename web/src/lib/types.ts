@@ -10,6 +10,9 @@ export interface MatchweekSummary {
   // Forecast after the fact, on data before the week's first kickoff
   // (pipeline.retro). Never locked: both timestamps are null.
   retrospective: boolean;
+  // The season table alone was simulated after the fact (also true when
+  // retrospective is). Its tableLockedAt is null.
+  tableRetrospective: boolean;
   // Match forecasts and the season table are locked separately, so each has
   // its own timestamp. Null until that lock exists.
   matchesLockedAt: string | null; // ISO 8601
