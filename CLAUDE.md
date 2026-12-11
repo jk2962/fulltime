@@ -44,7 +44,7 @@ Web (run inside `web/`): `npm run dev`, `npm run build`, `npm run lint`, `npm ru
 
 - `forecasts/<season>/round-NN.csv`, `table-round-NN.csv` and partial locks are written once, stamped with the git short SHA (`model_version`). `--forecast`, `simulate` and `retro` refuse to run with uncommitted changes, so commit code first. Never edit, regenerate or delete a locked file.
 - `retro-*` files are after-the-fact forecasts for rounds 1-5, kept separate by name and labelled on the site; they are not evidence.
-- `.github/workflows/lock.yml` runs `--lock-due` hourly and commits locks as `Forecast: <path> (locked before kickoff)`; it then mirrors new locks to BigQuery (`continue-on-error`, so it never blocks a lock) and runs `--assert-locked`. Steps run in the root `Dockerfile` image with the repo mounted at `/app`. Lock timing rules are in README.md.
+- `.github/workflows/lock.yml` runs `--lock-due` hourly and commits locks as `Forecast: <path> (locked before kickoff)`; right after a round's forecast it locks that round's season table (`simulate --if-due`); it then mirrors new locks to BigQuery (`continue-on-error`, so it never blocks a lock) and runs `--assert-locked`. Steps run in the root `Dockerfile` image with the repo mounted at `/app`. `results.yml` runs after every lock run: `--score` and `export`, committing only on change. Lock timing rules are in README.md.
 
 ## Model change policy (MODEL_NOTES.md)
 

@@ -205,12 +205,15 @@ def table_rows(table, exp_points, positions, season, matchday):
     return pd.concat([out, positions.add_prefix("pos_").reset_index(drop=True)], axis=1)
 
 
-def snapshot():
+def snapshot(if_due=False):
     """Simulate the rest of the season and lock it before the next round.
 
     Written to forecasts/<season>/table-round-NN.csv under the same rules as
     run.forecast: a clean working tree, a round that has not started, and no
     overwriting.
+
+    if_due (for CI): do nothing unless the round's match forecast is locked and
+    its table is not, so the table uses the same data the forecast did.
     """
     if git("status", "--porcelain"):
         raise SystemExit("REFUSING TO SIMULATE: the working tree has uncommitted changes.")
@@ -232,6 +235,9 @@ def snapshot():
     first_kickoff = round_df["kickoff_utc"].min()
 
     path = FORECASTS_DIR / season / f"table-round-{matchday:02d}.csv"
+    if if_due and (path.exists() or not (FORECASTS_DIR / season / f"round-{matchday:02d}.csv").exists()):
+        print(f"Not due: round {matchday} table already locked or its forecast not locked yet.")
+        return
     if path.exists():
         raise FileExistsError(f"{path} already exists. Snapshots are never overwritten.")
     if round_started(fixtures, matchday, now):
@@ -306,4 +312,6 @@ def snapshot():
 
 
 if __name__ == "__main__":
-    snapshot()
+    import sys
+
+    snapshot(if_due="--if-due" in sys.argv[1:])

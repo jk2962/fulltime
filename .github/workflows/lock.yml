@@ -39,6 +39,22 @@ jobs:
           git pull --rebase
           git push
 
+      # Locks only once the round's forecast is locked, so both use the same data.
+      - name: Lock the season table with its round
+        run: $RUN pipeline.simulate --if-due
+
+      - name: Commit and push the season table
+        run: |
+          git add forecasts
+          if git diff --cached --quiet; then exit 0; fi
+          f=$(git diff --cached --name-only)
+          n=$(basename "$f" .csv); n=$((10#${n#table-round-}))
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Season snapshot: $(basename "$(dirname "$f")") before round $n (locked before kickoff)"
+          git pull --rebase
+          git push
+
       # Git is the audit record; BigQuery is a mirror. A BigQuery failure must
       # never fail the lock, and the next run appends whatever is missing.
       - name: Authenticate to Google Cloud
