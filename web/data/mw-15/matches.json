@@ -21,7 +21,10 @@
       "lockedAt": "2026-12-11T20:55:09Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 0,
+      "away": 3
+    },
     "market": null,
     "scores": null
   },
@@ -47,7 +50,10 @@
       "lockedAt": "2026-12-11T20:55:09Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 0,
+      "away": 0
+    },
     "market": null,
     "scores": null
   },
@@ -73,7 +79,10 @@
       "lockedAt": "2026-12-11T20:55:09Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 0,
+      "away": 2
+    },
     "market": null,
     "scores": null
   },
@@ -99,7 +108,10 @@
       "lockedAt": "2026-12-11T20:55:09Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 3,
+      "away": 3
+    },
     "market": null,
     "scores": null
   },
