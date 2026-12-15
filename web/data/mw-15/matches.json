@@ -25,8 +25,16 @@
       "home": 0,
       "away": 3
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.25731471855042326,
+      "pDraw": 0.26834249220258427,
+      "pAway": 0.47434278924699247
+    },
+    "scores": {
+      "rpsModel": 0.08247509595079838,
+      "rpsNaive": 0.3170381975274913,
+      "rpsBookmaker": 0.17126318379965766
+    }
   },
   {
     "id": "560690",
@@ -44,7 +52,7 @@
       "likelyScore": {
         "home": 1,
         "away": 1,
-        "probability": 0.10764725983837027
+        "probability": 0.10764725983837029
       },
       "analysis": null,
       "lockedAt": "2026-12-11T20:55:09Z",
@@ -54,8 +62,16 @@
       "home": 0,
       "away": 0
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.4834268378537266,
+      "pDraw": 0.25616367766705617,
+      "pAway": 0.26040948447921736
+    },
+    "scores": {
+      "rpsModel": 0.1692204331709363,
+      "rpsNaive": 0.14720348678368964,
+      "rpsBookmaker": 0.15075730358199246
+    }
   },
   {
     "id": "560691",
@@ -83,8 +99,16 @@
       "home": 0,
       "away": 2
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.31673699467220184,
+      "pDraw": 0.2742591469902156,
+      "pAway": 0.4090038583375825
+    },
+    "scores": {
+      "rpsModel": 0.2156641539295772,
+      "rpsNaive": 0.3170381975274913,
+      "rpsBookmaker": 0.2247993816269213
+    }
   },
   {
     "id": "560689",
@@ -112,8 +136,16 @@
       "home": 3,
       "away": 3
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.5754706005537845,
+      "pDraw": 0.21846569095097373,
+      "pAway": 0.20606370849524164
+    },
+    "scores": {
+      "rpsModel": 0.19873693792974018,
+      "rpsNaive": 0.14720348678368964,
+      "rpsBookmaker": 0.1868143320302727
+    }
   },
   {
     "id": "560682",
@@ -141,8 +173,16 @@
       "home": 2,
       "away": 2
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.2485453002447016,
+      "pDraw": 0.30288961026605116,
+      "pAway": 0.4485650894892471
+    },
+    "scores": {
+      "rpsModel": 0.12597709716964955,
+      "rpsNaive": 0.14720348678368964,
+      "rpsBookmaker": 0.13149270289111262
+    }
   },
   {
     "id": "560685",
@@ -170,8 +210,16 @@
       "home": 2,
       "away": 1
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.5479674390731123,
+      "pDraw": 0.24802736715940868,
+      "pAway": 0.204005193767479
+    },
+    "scores": {
+      "rpsModel": 0.16965587660615972,
+      "rpsNaive": 0.21662497438699546,
+      "rpsBookmaker": 0.12297577761111356
+    }
   },
   {
     "id": "560688",
@@ -199,8 +247,16 @@
       "home": 4,
       "away": 1
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.5916438071715063,
+      "pDraw": 0.23284991420858792,
+      "pAway": 0.1755062786199058
+    },
+    "scores": {
+      "rpsModel": 0.09471427271800563,
+      "rpsNaive": 0.21662497438699546,
+      "rpsBookmaker": 0.09877861702819495
+    }
   },
   {
     "id": "560687",
@@ -228,8 +284,16 @@
       "home": 0,
       "away": 6
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.2528624053260118,
+      "pDraw": 0.26345719884525803,
+      "pAway": 0.4836803958287303
+    },
+    "scores": {
+      "rpsModel": 0.12947373231285067,
+      "rpsNaive": 0.3170381975274913,
+      "rpsBookmaker": 0.16526266483941654
+    }
   },
   {
     "id": "560683",
@@ -257,8 +321,16 @@
       "home": 2,
       "away": 1
     },
-    "market": null,
-    "scores": null
+    "market": {
+      "pHome": 0.3109915610994282,
+      "pDraw": 0.2567587003082473,
+      "pAway": 0.4322497385923245
+    },
+    "scores": {
+      "rpsModel": 0.2589790072897944,
+      "rpsNaive": 0.21662497438699546,
+      "rpsBookmaker": 0.33078623269466784
+    }
   },
   {
     "id": "560684",
@@ -282,8 +354,19 @@
       "lockedAt": "2026-12-11T20:55:09Z",
       "lockReason": null
     },
-    "result": null,
-    "market": null,
-    "scores": null
+    "result": {
+      "home": 2,
+      "away": 0
+    },
+    "market": {
+      "pHome": 0.2110206206835575,
+      "pDraw": 0.26201727068208386,
+      "pAway": 0.5269621086343586
+    },
+    "scores": {
+      "rpsModel": 0.14432927604769616,
+      "rpsNaive": 0.21662497438699546,
+      "rpsBookmaker": 0.4500887624614641
+    }
   }
 ]
