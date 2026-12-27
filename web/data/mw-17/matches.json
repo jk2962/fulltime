@@ -224,10 +224,7 @@
       "lockedAt": "2026-12-25T10:34:04Z",
       "lockReason": null
     },
-    "result": {
-      "home": 1,
-      "away": 3
-    },
+    "result": null,
     "market": null,
     "scores": null
   },
@@ -253,10 +250,7 @@
       "lockedAt": "2026-12-25T10:34:04Z",
       "lockReason": null
     },
-    "result": {
-      "home": 2,
-      "away": 0
-    },
+    "result": null,
     "market": null,
     "scores": null
   },
