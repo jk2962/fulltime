@@ -50,7 +50,10 @@
       "lockedAt": "2026-12-31T18:47:08Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 4,
+      "away": 2
+    },
     "market": null,
     "scores": null
   },
@@ -76,7 +79,10 @@
       "lockedAt": "2026-12-31T18:47:08Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 4,
+      "away": 4
+    },
     "market": null,
     "scores": null
   },
@@ -102,7 +108,10 @@
       "lockedAt": "2026-12-31T18:47:08Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 2,
+      "away": 0
+    },
     "market": null,
     "scores": null
   },
@@ -128,7 +137,10 @@
       "lockedAt": "2026-12-31T18:47:08Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 0,
+      "away": 1
+    },
     "market": null,
     "scores": null
   },
@@ -154,7 +166,10 @@
       "lockedAt": "2026-12-31T18:47:08Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 2,
+      "away": 1
+    },
     "market": null,
     "scores": null
   },
@@ -180,7 +195,10 @@
       "lockedAt": "2026-12-31T18:47:08Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 1,
+      "away": 0
+    },
     "market": null,
     "scores": null
   },
@@ -206,7 +224,10 @@
       "lockedAt": "2026-12-31T18:47:08Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 1,
+      "away": 1
+    },
     "market": null,
     "scores": null
   },
